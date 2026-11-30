@@ -44,20 +44,7 @@ const collectionDataUpdater = new CollectionDataUpdater(
       config.PUBLIC_ASSETS_PATH,
       config.ASSETS_EXTENSION,
     ),
-    new S3BasicFileDataUpdater(
-      "Model",
-      s3Config,
-      config.PRIVATE_MODELS_PATH,
-      config.PUBLIC_MODELS_PATH,
-      config.MODELS_EXTENSION,
-    ),
-    new S3BasicFileDataUpdater(
-      "Background",
-      s3Config,
-      config.PRIVATE_BACKGROUNDS_PATH,
-      config.PUBLIC_BACKGROUNDS_PATH,
-      config.BACKGROUNDS_EXTENSION,
-    ),
+  
     new S3BasicNftMetadataDataUpdater(
       "Metadata",
       s3Config,
@@ -66,7 +53,7 @@ const collectionDataUpdater = new CollectionDataUpdater(
       (tokenId: BigNumber, metadata: any) => {
         // Update any metadata value here...
         metadata["image"] = config.PUBLIC_ASSETS_URI_TEMPLATE.replace("{{TOKEN_ID}}", tokenId.toString());
-
+delete metadata.animation_url;
         return metadata;
       },
     ),
